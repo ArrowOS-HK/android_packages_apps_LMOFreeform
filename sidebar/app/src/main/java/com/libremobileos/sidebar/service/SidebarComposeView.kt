@@ -24,8 +24,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.android.settingslib.spa.framework.compose.rememberDrawablePainter
 import com.libremobileos.sidebar.bean.AppInfo
+import com.libremobileos.sidebar.ui.theme.rememberDrawablePainter
+import com.libremobileos.sidebar.ui.theme.surfaceContainer
 
 @Composable
 fun SidebarComposeView(

@@ -10,13 +10,11 @@ import android.os.RemoteException;
 import android.util.ArrayMap;
 import android.util.Slog;
 import android.view.Display;
-import android.view.DisplayShape;
 import android.view.Surface;
 import android.view.SurfaceControl;
 
 import java.io.PrintWriter;
 
-import com.android.server.display.feature.DisplayManagerFlags;
 import com.libremobileos.freeform.ILMOFreeformDisplayCallback;
 
 public class LMOFreeformDisplayAdapter extends DisplayAdapter {
@@ -39,10 +37,9 @@ public class LMOFreeformDisplayAdapter extends DisplayAdapter {
             Handler handler,
             DisplayDeviceRepository listener,
             LogicalDisplayMapper logicalDisplayMapper,
-            Handler uiHandler,
-            DisplayManagerFlags featureFlags
+            Handler uiHandler
     ) {
-        super(syncRoot, context, handler, listener, TAG, featureFlags);
+        super(syncRoot, context, handler, listener, TAG);
         mHandler = handler;
         mUiHandler = uiHandler;
         mLogicalDisplayMapper = logicalDisplayMapper;
@@ -68,7 +65,7 @@ public class LMOFreeformDisplayAdapter extends DisplayAdapter {
         synchronized (getSyncRoot()) {
             IBinder appToken = callback.asBinder();
             FreeformFlags flags = new FreeformFlags(secure, ownContentOnly, shouldShowSystemDecorations);
-            IBinder displayToken = DisplayControl.createVirtualDisplay(name, flags.mSecure, UNIQUE_ID_PREFIX + name, refreshRate);
+            IBinder displayToken = SurfaceControl.createDisplay(name, flags.mSecure);
             FreeformDisplayDevice device = new FreeformDisplayDevice(displayToken, UNIQUE_ID_PREFIX + name, width, height, densityDpi,
                     refreshRate, presentationDeadlineNanos,
                     flags, surface, new Callback(callback, mHandler), callback.asBinder());
@@ -191,7 +188,7 @@ public class LMOFreeformDisplayAdapter extends DisplayAdapter {
                 mSurface.release();
                 mSurface = null;
             }
-            DisplayControl.destroyVirtualDisplay(getDisplayTokenLocked());
+            SurfaceControl.destroyDisplay(getDisplayTokenLocked());
             if (binderAlive) {
                 mCallback.dispatchDisplayStopped();
             }
@@ -254,7 +251,6 @@ public class LMOFreeformDisplayAdapter extends DisplayAdapter {
                 mInfo.touch = DisplayDeviceInfo.TOUCH_VIRTUAL;
                 // The display is trusted since it is created by system.
                 mInfo.flags |= FLAG_TRUSTED;
-                mInfo.displayShape = DisplayShape.createDefaultDisplayShape(mInfo.width, mInfo.height, false);
             }
             return mInfo;
         }

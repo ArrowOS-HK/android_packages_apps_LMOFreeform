@@ -18,10 +18,11 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleRegistry
-import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.ViewTreeLifecycleOwner
+import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
-import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import androidx.savedstate.ViewTreeSavedStateRegistryOwner
 import com.libremobileos.sidebar.app.SidebarApplication
 import com.libremobileos.sidebar.bean.AppInfo
 import com.libremobileos.sidebar.ui.theme.SidebarTheme
@@ -39,10 +40,11 @@ class SidebarView(
 ) : SavedStateRegistryOwner {
 
     private var lifecycleRegistry = LifecycleRegistry(this)
-    override val lifecycle get() = lifecycleRegistry
+    override fun getLifecycle(): Lifecycle = lifecycleRegistry
 
     private val savedStateRegistryController = SavedStateRegistryController.create(this)
-    override val savedStateRegistry get() = savedStateRegistryController.savedStateRegistry
+    override fun getSavedStateRegistry(): SavedStateRegistry =
+        savedStateRegistryController.savedStateRegistry
 
     private lateinit var composeView: View
     private var sidebarPositionX = 0
@@ -179,8 +181,8 @@ class SidebarView(
     private fun initComposeView() {
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
         composeView = ComposeView(context).apply {
-            setViewTreeLifecycleOwner(this@SidebarView)
-            setViewTreeSavedStateRegistryOwner(this@SidebarView)
+            ViewTreeLifecycleOwner.set(this, this@SidebarView)
+            ViewTreeSavedStateRegistryOwner.set(this, this@SidebarView)
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 SidebarTheme {

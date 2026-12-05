@@ -20,8 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.android.settingslib.spa.framework.compose.rememberDrawablePainter
 import com.libremobileos.sidebar.bean.AppInfo
+import com.libremobileos.sidebar.ui.theme.rememberDrawablePainter
+import com.libremobileos.sidebar.ui.theme.surfaceContainer
 
 @Composable
 fun AllAppGridView(

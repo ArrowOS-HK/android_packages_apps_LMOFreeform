@@ -21,8 +21,6 @@ import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
-import com.android.server.LocalServices
-import com.android.server.wm.WindowManagerInternal
 import com.libremobileos.freeform.ILMOFreeformDisplayCallback
 import com.libremobileos.freeform.server.Debug.dlog
 import com.libremobileos.freeform.server.LMOFreeformServiceHolder
@@ -36,12 +34,10 @@ class FreeformWindow(
     val context: Context,
     private val appConfig: AppConfig,
     val freeformConfig: FreeformConfig
-): TextureView.SurfaceTextureListener, ILMOFreeformDisplayCallback.Stub(), View.OnTouchListener,
-    WindowManagerInternal.DisplaySecureContentListener {
+): TextureView.SurfaceTextureListener, ILMOFreeformDisplayCallback.Stub(), View.OnTouchListener {
 
     var freeformTaskStackListener: FreeformTaskStackListener? = null
     val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
-    val windowManagerInt = LocalServices.getService(WindowManagerInternal::class.java)
     val windowParams = WindowManager.LayoutParams()
     private val resourceHolder = RemoteResourceHolder(context, FREEFORM_PACKAGE)
     lateinit var freeformLayout: ViewGroup
@@ -186,22 +182,6 @@ class FreeformWindow(
             destroy("startApp failed")
     }
 
-    override fun onDisplayHasSecureWindowOnScreenChanged(displayId: Int, hasSecureWindowOnScreen: Boolean) {
-        if (displayId != this.displayId) return;
-        dlog(TAG, "onDisplayHasSecureWindowOnScreenChanged: $hasSecureWindowOnScreen")
-        windowParams.apply {
-            flags = if (hasSecureWindowOnScreen) {
-                flags or WindowManager.LayoutParams.FLAG_SECURE
-            } else {
-                flags xor WindowManager.LayoutParams.FLAG_SECURE
-            }
-        }
-        handler.post {
-            runCatching { windowManager.updateViewLayout(freeformLayout, windowParams) }
-                .onFailure { Slog.e(TAG, "updateViewLayout failed: $it") }
-        }
-    }
-
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouch(view: View, event: MotionEvent): Boolean {
         val pointerCoords: Array<MotionEvent.PointerCoords?> = arrayOfNulls(event.pointerCount)
@@ -343,7 +323,6 @@ class FreeformWindow(
         runCatching {
             windowManager.addView(freeformLayout, windowParams)
             SystemServiceHolder.windowManager.watchRotation(rotationWatcher, Display.DEFAULT_DISPLAY)
-            windowManagerInt.registerDisplaySecureContentListener(this)
         }.onFailure {
             Slog.e(TAG, "addView failed: $it")
             return false
@@ -473,7 +452,6 @@ class FreeformWindow(
         SystemServiceHolder.windowManager.removeRotationWatcher(rotationWatcher)
         LMOFreeformServiceHolder.releaseFreeform(this)
         FreeformWindowManager.removeWindow(getFreeformId())
-        windowManagerInt.unregisterDisplaySecureContentListener(this)
     }
     
     private fun extractPackageInfo() {

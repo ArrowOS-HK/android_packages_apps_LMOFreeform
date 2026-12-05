@@ -4,8 +4,8 @@ import android.app.Application
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.Intent.ACTION_PROFILE_AVAILABLE
-import android.content.Intent.ACTION_PROFILE_UNAVAILABLE
+import android.content.Intent.ACTION_MANAGED_PROFILE_AVAILABLE
+import android.content.Intent.ACTION_MANAGED_PROFILE_UNAVAILABLE
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.LauncherApps
@@ -71,8 +71,8 @@ class SidebarSettingsViewModel(private val application: Application) : AndroidVi
                 userProfileReceiver,
                 UserHandle.CURRENT,
                 IntentFilter().apply {
-                    addAction(ACTION_PROFILE_AVAILABLE)
-                    addAction(ACTION_PROFILE_UNAVAILABLE)
+                    addAction(ACTION_MANAGED_PROFILE_AVAILABLE)
+                    addAction(ACTION_MANAGED_PROFILE_UNAVAILABLE)
                 },
                 null,
                 null

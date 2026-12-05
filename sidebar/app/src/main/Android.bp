@@ -23,16 +23,17 @@ android_app {
     system_ext_specific: true,
     privileged: true,
     static_libs: [
-        "SpaLib",
         "androidx.activity_activity-compose",
         "androidx.appcompat_appcompat",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material_material-icons-extended",
         "androidx.compose.material3_material3",
         "androidx.compose.runtime_runtime",
         "androidx.core_core-ktx",
-        "androidx.room_room-ktx",
+        "androidx.lifecycle_lifecycle-livedata-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
         "com.google.android.material_material",
     ],
-    plugins: ["androidx.room_room-compiler-plugin"],
     required: ["privapp_allowlist_com.libremobileos.sidebar"],
 }
 

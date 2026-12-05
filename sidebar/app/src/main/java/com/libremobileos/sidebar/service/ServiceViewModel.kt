@@ -8,8 +8,8 @@ import android.app.prediction.AppTarget
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.Intent.ACTION_PROFILE_AVAILABLE
-import android.content.Intent.ACTION_PROFILE_UNAVAILABLE
+import android.content.Intent.ACTION_MANAGED_PROFILE_AVAILABLE
+import android.content.Intent.ACTION_MANAGED_PROFILE_UNAVAILABLE
 import android.content.IntentFilter
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
@@ -151,7 +151,7 @@ class ServiceViewModel(private val application: Application): AndroidViewModel(a
             val userId = user.identifier
             logger.d("userProfileReceiver received ${intent.action} $user")
             when (intent.action) {
-                ACTION_PROFILE_AVAILABLE -> {
+                ACTION_MANAGED_PROFILE_AVAILABLE -> {
                     val sidebarApps = repository.getAllSidebarWithoutLiveData() ?: return
                     val newApps = sidebarApps
                         .filter { it.userId == userId }
@@ -166,7 +166,7 @@ class ServiceViewModel(private val application: Application): AndroidViewModel(a
                     // add them at the top
                     _sidebarAppList.value = newApps + _sidebarAppList.value
                 }
-                ACTION_PROFILE_UNAVAILABLE -> {
+                ACTION_MANAGED_PROFILE_UNAVAILABLE -> {
                     _sidebarAppList.value = _sidebarAppList.value
                         .filter { it.userId != userId }
                 }
@@ -230,8 +230,8 @@ class ServiceViewModel(private val application: Application): AndroidViewModel(a
             userProfileReceiver,
             UserHandle.CURRENT,
             IntentFilter().apply {
-                addAction(ACTION_PROFILE_AVAILABLE)
-                addAction(ACTION_PROFILE_UNAVAILABLE)
+                addAction(ACTION_MANAGED_PROFILE_AVAILABLE)
+                addAction(ACTION_MANAGED_PROFILE_UNAVAILABLE)
             },
             null,
             null

@@ -2,8 +2,6 @@ package com.libremobileos.freeform.server;
 
 import static com.libremobileos.freeform.server.Debug.dlog;
 
-import android.app.ActivityThread;
-import android.app.IApplicationThread;
 import android.annotation.SuppressLint;
 import android.app.ActivityOptions;
 import android.app.PendingIntent;
@@ -89,11 +87,8 @@ public class LMOFreeformServiceHolder {
         activityOptions.setLaunchDisplayId(displayId);
         activityOptions.setCallerDisplayId(displayId);
 
-        final IApplicationThread app = ActivityThread.currentActivityThread()
-                    .getApplicationThread();
         try {
             SystemServiceHolder.activityManager.sendIntentSender(
-                    app,
                     pendingIntent.getTarget(),
                     pendingIntent.getWhitelistToken(),
                     0,

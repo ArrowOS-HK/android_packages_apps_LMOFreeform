@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Bilah Samping</string>
+
+    <!--SettingsFragment-->
+    <string name="enable_sideline">Gunakan Bilah Samping</string>
+    <string name="sidebar_label">Bilah Samping</string>
+    <string name="sidebar_summary">Buka aplikasi dengan cepat dalam jendela mengambang</string>
+    <string name="sidebar_app_setting_label">Aplikasi yang disematkan</string>
+    <string name="sidebar_themed_icons_label">Gunakan bilah samping dengan ikon bertema</string>
+</resources>

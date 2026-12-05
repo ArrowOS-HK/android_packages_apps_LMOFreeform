@@ -83,9 +83,6 @@ class FreeformTaskStackListener(
         }
     }
 
-    override fun onRecentTaskRemovedForAddTask(taskId: Int) {
-    }
-
     override fun onTaskMovedToFront(taskInfo: ActivityManager.RunningTaskInfo?) {
         val displayId = taskInfo?.displayId ?: return
         if (this.displayId == displayId) {
@@ -119,7 +116,7 @@ class FreeformTaskStackListener(
         }
     }
 
-    override fun onTaskProfileLocked(taskInfo: ActivityManager.RunningTaskInfo, userId: Int) {
+    override fun onTaskProfileLocked(taskInfo: ActivityManager.RunningTaskInfo) {
 
     }
 
@@ -188,10 +185,6 @@ class FreeformTaskStackListener(
     }
 
     override fun onLockTaskModeChanged(mode: Int) {
-
-    }
-
-    override fun onTaskSnapshotInvalidated(taskId: Int) {
 
     }
 }
