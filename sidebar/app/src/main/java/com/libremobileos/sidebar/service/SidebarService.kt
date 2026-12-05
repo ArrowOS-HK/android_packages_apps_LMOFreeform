@@ -44,7 +44,10 @@ class SidebarService : Service(), SharedPreferences.OnSharedPreferenceChangeList
     private var screenHeight = 0
     private val layoutParams = LayoutParams()
     private val handler = Handler()
+    private var currentUiMode: Int = 0
+
     private val sideLineView by lazy {
+        currentUiMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         val gestureManager = MGestureManager(this@SidebarService, GestureListener(this@SidebarService))
         View(this).apply {
             background = AppCompatResources.getDrawable(this@SidebarService, R.drawable.ic_line)
@@ -136,6 +139,12 @@ class SidebarService : Service(), SharedPreferences.OnSharedPreferenceChangeList
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
+        val newUiMode = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        if (currentUiMode != 0 && newUiMode != currentUiMode) {
+            currentUiMode = newUiMode
+            val themedContext = createConfigurationContext(newConfig)
+            sideLineView.background = AppCompatResources.getDrawable(themedContext, R.drawable.ic_line)
+        }
         val newWidth = resources.displayMetrics.widthPixels
         val newHeight = resources.displayMetrics.heightPixels
         if (newWidth == screenWidth && newHeight == screenHeight) {

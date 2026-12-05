@@ -48,17 +48,24 @@ fun SidebarComposeView(
     }
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface
         ),
+        border = androidx.compose.foundation.BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = RoundedCornerShape(16.dp),
         modifier = modifier
     ) {
         LazyColumn {
             item {
                 Icon(
-                    painter = rememberDrawablePainter(
-                        drawable = viewModel.allAppActivity.icon
+                    painter = androidx.compose.ui.res.painterResource(
+                        id = com.libremobileos.sidebar.R.drawable.ic_all
                     ),
+                    tint = MaterialTheme.colorScheme.onSurface,
                     contentDescription = viewModel.allAppActivity.label,
                     modifier = Modifier
                         .size(50.dp)

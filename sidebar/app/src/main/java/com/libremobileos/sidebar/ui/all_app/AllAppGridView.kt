@@ -33,6 +33,7 @@ fun AllAppGridView(
     val appList by viewModel.appListFlow.collectAsState()
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
+        contentColor = MaterialTheme.colorScheme.onSurface,
         modifier = modifier
     ) {
         LazyVerticalGrid(
