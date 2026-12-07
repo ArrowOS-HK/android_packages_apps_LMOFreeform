@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.graphics.Color as AndroidColor
+import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
@@ -30,7 +31,9 @@ val ColorScheme.surfaceContainer: Color
 @Composable
 fun rememberDrawablePainter(drawable: Drawable): Painter {
     return remember(drawable) {
-        BitmapPainter(drawable.toBitmap().asImageBitmap())
+        val w = if (drawable is AdaptiveIconDrawable || drawable.intrinsicWidth <= 0) 144 else drawable.intrinsicWidth
+        val h = if (drawable is AdaptiveIconDrawable || drawable.intrinsicHeight <= 0) 144 else drawable.intrinsicHeight
+        BitmapPainter(drawable.toBitmap(w, h).asImageBitmap())
     }
 }
 
